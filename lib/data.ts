@@ -1,0 +1,94 @@
+export type Course = {
+  id: string; title: string; klass: string;
+  category: "Secondary" | "Class XI" | "Class XII" | "Competitive" | "Board";
+  tags: string[]; description: string; outcomes: string[]; syllabus: string[];
+  level: string; accent: string; fee: number;
+};
+const c = (id:string,title:string,klass:string,category:Course["category"],tags:string[],description:string,outcomes:string[],syllabus:string[],level:string,accent:string,fee:number):Course =>
+  ({id,title,klass,category,tags,description,outcomes,syllabus,level,accent,fee});
+
+export const courses: Course[] = [
+  c("class-9-foundation","Class 9 Foundation — ICSE & CBSE","Class 9","Secondary",["Secondary","Board"],
+    "A strong Class 9 base in Mathematics, Science and English for ICSE and CBSE — concepts taught clearly, regular assessments and doubt-clearing before board year.",
+    ["Strong concepts from day one","Regular chapter assessments","Personal attention in small batches"],
+    ["Mathematics","Physics · Chemistry · Biology","English Language & Literature","Chapter Tests & Doubt Sessions","Study Material & Revision"],
+    "Secondary · Class 9 · ICSE · CBSE","#14337F",1000),
+  c("class-10-board","Class 10 Board Preparation — ICSE & CBSE","Class 10","Secondary",["Secondary","Board"],
+    "Class 10 board year with a system: chapter-wise teaching, previous-year questions, mock tests and answer-writing practice for ICSE and CBSE.",
+    ["Board-pattern answer writing","Mock tests & revision plan","Doubt-clearing sessions"],
+    ["Mathematics","Science — Physics · Chemistry · Biology","English","Previous-Year Questions","Mock Tests & Revision"],
+    "Secondary · Class 10 · ICSE · CBSE","#C9A227",1000),
+  c("class-11","Class 11 — ISC & CBSE","Class 11","Class XI",["Class XI","Board"],
+    "The Class 11 jump, made manageable: Physics, Chemistry, Biology and Mathematics concepts built step by step for ISC and CBSE, with regular assessments.",
+    ["Concept clarity from day one","Numerical & problem practice","Weekly doubt-solving"],
+    ["Physics","Chemistry","Biology","Mathematics","Chapter Tests & Study Material"],
+    "Intermediate · Class XI · ISC · CBSE","#0D9488",1200),
+  c("class-12-board","Class 12 Board Preparation — ISC & CBSE","Class 12","Class XII",["Class XII","Board"],
+    "Board year handled chapter by chapter: previous-year questions, model tests, revision cycles and board-pattern answers for ISC and CBSE.",
+    ["Board-pattern answers","Previous-year question practice","Revision and mock tests"],
+    ["Physics","Chemistry","Biology","Mathematics","PYQs · Mock Tests · Revision"],
+    "Advanced · Class XII · ISC · CBSE","#14337F",1200),
+  c("neet","NEET Preparation","Classes 11–12 + Dropper","Competitive",["Competitive","Class XI","Class XII"],
+    "NEET-focused Physics, Chemistry and Biology with NCERT-based concepts, MCQ practice, regular mock tests and personal doubt-clearing.",
+    ["NCERT concept mastery","MCQ speed & accuracy","Mock-test analysis"],
+    ["Biology — NCERT Line by Line","Physics Numericals","Chemistry — Physical · Organic · Inorganic","MCQ Practice Sets","Mock Tests"],
+    "Competitive · NEET","#0D9488",1500),
+  c("jee","JEE Preparation","Classes 11–12 + Dropper","Competitive",["Competitive","Class XI","Class XII"],
+    "JEE Physics, Chemistry and Mathematics with concept-first teaching, problem-solving practice, regular assessments and mock tests.",
+    ["Problem-solving speed","Concept clarity","Mock-test practice"],
+    ["Physics","Chemistry","Mathematics","Problem Practice Sets","Mock Tests & Analysis"],
+    "Competitive · JEE Main & Advanced","#14337F",1500),
+  c("clat-cuet","CLAT & CUET Preparation","Classes 11–12","Competitive",["Competitive","Class XI","Class XII"],
+    "CLAT and CUET preparation with reasoning, English, general knowledge and subject support — practice tests and personal guidance.",
+    ["Reasoning & English practice","GK / Current affairs support","Mock-test practice"],
+    ["Legal & Logical Reasoning","English Comprehension","General Knowledge","Quantitative Techniques","Mock Tests"],
+    "Competitive · CLAT · CUET","#C9A227",1000),
+  c("nda","NDA Preparation","Classes 11–12","Competitive",["Competitive","Class XI","Class XII"],
+    "NDA Mathematics and General Ability preparation with concept classes, practice sets and regular assessments.",
+    ["Maths & GAT practice","Concept clarity","Test practice"],
+    ["Mathematics","General Ability Test","English","General Science & GK","Practice Tests"],
+    "Competitive · NDA","#14337F",1000),
+  c("nata","NATA Preparation","Classes 11–12","Competitive",["Competitive","Class XI","Class XII"],
+    "NATA preparation covering Mathematics, aptitude and drawing practice with guidance for architecture entrance.",
+    ["Aptitude practice","Mathematics support","Drawing guidance"],
+    ["Mathematics","Aptitude & Reasoning","Drawing Practice","Mock Tests"],
+    "Competitive · NATA","#0D9488",1000),
+  c("board-preparation","Board Examination Preparation — ICSE, ISC & CBSE","Classes 9–12","Board",["Board","Secondary","Class XI","Class XII"],
+    "The final lap for ICSE, ISC and CBSE boards: answer-writing practice, previous-year questions, model tests and a personal revision plan.",
+    ["Board-pattern answer writing","Model test practice","Personal revision plan"],
+    ["Answer Writing Practice","Previous-Year Questions","Model Tests","Revision Planning","Doubt-Clearing Sessions"],
+    "Board students · Classes 9–12","#C9A227",1200),
+];
+
+export const filters = ["All Courses","Secondary","Class XI","Class XII","Competitive","Board Preparation"] as const;
+
+export const faqs = [
+  { q:"Which classes do you teach?", a:"Classes 9–12 for ICSE, ISC and CBSE boards, plus competitive preparation for NEET, JEE, CLAT, CUET, NDA and NATA." },
+  { q:"Which boards do you cover?", a:"ICSE, ISC and CBSE. Teaching follows your school board's syllabus and examination pattern." },
+  { q:"Which competitive exams do you prepare for?", a:"NEET, JEE, CLAT, CUET, NDA and NATA, with small batches, regular assessments, study materials and mock tests." },
+  { q:"What are the centre timings?", a:"Monday to Saturday, 7:30 AM–9:30 PM; Sunday closed. Exact batch timings for your class are confirmed on enquiry — call or WhatsApp 062902 68157." },
+  { q:"What is the course fee?", a:"Indicative fees shown on this website are preview figures for the demo checkout. The final fee is confirmed personally by the centre before admission." },
+  { q:"How can I enrol?", a:"Tap Enroll Now on your course to preview the demo checkout (no real charge and nothing is stored). Final admission and fee are confirmed by the centre; you can also enquire on WhatsApp at 062902 68157." },
+  { q:"Where is the centre located?", a:"Aditi Apartment, Swimming Pool Madhyamgram, near Basunagar, Basunagar, Madhyamgram, Kolkata, West Bengal 700129." },
+  { q:"Are online classes available?", a:"Online classes are listed on the centre's Google profile. Confirm availability for your batch on enquiry." },
+  { q:"How is Student Affairs Education rated?", a:"Student Affairs Education is rated 5.0 on Google with 119 reviews. Students praise supportive teachers, doubt-clearing, study materials and personal attention." },
+];
+
+export const gallery = [
+  { src:"/images/gallery-classroom.jpg", label:"Classroom learning at Student Affairs", category:"Students" },
+  { src:"/images/gallery-students.jpg", label:"Students learning together", category:"Students" },
+  { src:"/images/gallery-maths.jpg", label:"Mathematics practice", category:"Achievements" },
+  { src:"/images/gallery-board-revision.jpg", label:"Board revision & mock tests", category:"Events" },
+  { src:"/images/about-students.jpg", label:"Life at Student Affairs Education", category:"Events" },
+];
+
+// Review themes from the Google Business Profile (5.0, 119 reviews) —
+// summarised, not attributed quotes.
+export const googleReviews = [
+  { name:"Supportive teachers", when:"Google review theme", text:"Students repeatedly praise friendly, supportive teachers and personal attention in small batches." },
+  { name:"Doubt-clearing sessions", when:"Google review theme", text:"Doubt-clearing is one of the most mentioned strengths on the centre's Google profile." },
+  { name:"Study materials", when:"Google review theme", text:"Comprehensive study materials and regular assessments are highlighted by reviewers." },
+  { name:"NEET & JEE coaching", when:"Google review theme", text:"Competitive-exam coaching, including JEE and NEET preparation, is praised in reviews." },
+  { name:"Personal attention", when:"Google review theme", text:"Small batches and individual attention come up again and again in student feedback." },
+  { name:"5.0 on Google", when:"119 Google reviews", text:"Rated 5.0 on Google with 119 reviews from students in Madhyamgram." },
+] as const;
