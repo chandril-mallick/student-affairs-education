@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <link rel="preload" as="image" href="/images/hero.jpg" fetchPriority="high" />
+        <link rel="preload" as="image" href="/images/hero-mascot.jpg?v=20261216-hero" fetchPriority="high" />
         <link rel="preload" as="image" href="/student-logo-horizontal.png?v=20261216-logo" fetchPriority="high" />
         <link rel="preload" as="image" href="/student-logo-stacked-light.png?v=20261216-logo" />
       </head>

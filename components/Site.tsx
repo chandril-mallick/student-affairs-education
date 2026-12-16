@@ -388,7 +388,7 @@ export default function Site() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pb-12 pt-28 sm:gap-8 sm:px-6 sm:pb-16 sm:pt-32 lg:grid-cols-2 lg:pb-24 lg:pt-16">
           <div className="fade-up relative z-10">
             <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-cyanx">
-              Classes 9–12 · NEET · JEE · CLAT · CUET
+              Classes 9–12 · NEET · JEE · CLAT · NATA
             </p>
             <h1 className="text-balance mt-5 font-display text-[clamp(2.35rem,11vw,4.5rem)] font-extrabold leading-[1.02] tracking-tight">
               Learn Strong.
@@ -415,8 +415,8 @@ export default function Site() {
           <div className="relative">
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/real-classroom.jpg?v=20261216-real" alt="Students learning at Student Affairs Education, Madhyamgram" className="aspect-[4/3] w-full object-cover object-center sm:aspect-[16/11]" loading="eager" fetchPriority="high" />
-              <figcaption className="pt-3 text-xs font-semibold text-muted">★ 5.0 · 119 Google reviews — students at work — concepts, practice and board preparation in Madhyamgram</figcaption>
+              <img decoding="async" src="/images/hero-mascot.jpg?v=20261216-hero" alt="Student Affairs Education mascots for NEET, JEE, CLAT and NATA preparation" className="aspect-[4/3] w-full object-cover object-center" loading="eager" fetchPriority="high" />
+              <figcaption className="pt-3 text-xs font-semibold text-muted">NEET · JEE · CLAT · NATA preparation with small batches and personal attention in Madhyamgram — ★ 5.0 · 119 Google reviews</figcaption>
             </figure>
           </div>
         </div>
