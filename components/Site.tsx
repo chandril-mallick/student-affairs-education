@@ -467,7 +467,7 @@ export default function Site() {
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <figure className="relative min-h-[340px] sm:min-h-[460px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/real-interior.jpg?v=20261216-real" alt="Teaching at the whiteboard at Student Affairs Education" className="absolute inset-0 h-full w-full object-cover object-center" loading="eager" />
+            <img decoding="async" src="/images/faculty-team.jpg?v=20261216-faculty" alt="The Student Affairs Education faculty team — five professional teachers" className="absolute inset-0 h-full w-full object-cover object-center" loading="eager" />
           </figure>
           <div className="px-1 sm:px-2">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyanx">Meet Your Mentors</p>
@@ -477,7 +477,7 @@ export default function Site() {
               Our teachers turn difficult chapters into clear, practised steps — with small batches, personal attention and doubt-clearing sessions. Supportive teaching is what students mention again and again in our 119 Google reviews.
             </p>
             <ul className="mt-5 grid gap-2 text-sm font-bold text-navy sm:grid-cols-2">
-              {[["Mr. P. Palit","Mathematics · JEE · NDA · NATA"],["Mr. B. Das","Physics · NEET · JEE"],["Mr. C. Aich","Chemistry · NEET · JEE"],["Mr. S. Saha","Biology · NEET"],["Mr. T. Acharya","Law · CLAT · LLB · CUET"],["Mr. N. Ghosh","Academic Counsellor · College Admission"]].map(([n,sub])=>(<li key={n} className="border-t-2 border-amberx pt-2.5">{n}<span className="block text-xs font-semibold text-muted">{sub}</span></li>))}
+              {[["Mr. P. Palit","Mathematics · JEE · NDA · NATA"],["Mr. B. Das","Physics · NEET · JEE"],["Mr. C. Aich","Chemistry · NEET · JEE"],["Mr. S. Saha","Biology · NEET"],["Mr. T. Acharya","Law · CLAT · LLB · CUET"],["Ms. N. Ghosh","Academic Counsellor · College Admission"]].map(([n,sub])=>(<li key={n} className="border-t-2 border-amberx pt-2.5">{n}<span className="block text-xs font-semibold text-muted">{sub}</span></li>))}
             </ul>
             <dl className="mt-7 grid gap-x-8 gap-y-5 text-sm sm:grid-cols-2">
               {[
@@ -541,8 +541,8 @@ export default function Site() {
           <div ref={coursesRailRef} className="rail -mx-4 mt-4 gap-8 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14 lg:overflow-visible lg:px-0" aria-label="Courses">
             {visibleCourses.map((c) => (
               <article key={c.id} className="fade-up flex w-[min(84vw,340px)] flex-col sm:w-[350px] lg:w-auto">
-                <div className="group overflow-hidden">
-                  <img decoding="async" src={c.id==="neet"?"/images/mascot-neet.jpg":c.id==="jee"||c.id==="nda"||c.id==="nata"?"/images/mascot-jee.jpg":c.id==="clat-cuet"?"/images/mascot-law.jpg":"/images/mascot-boards.jpg"} alt={`${c.title} mascot banner`} loading="eager" className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" />
+                <div className="group w-full overflow-hidden">
+                  <img decoding="async" src={c.id==="neet"?"/images/mascot-neet.jpg":c.id==="jee"||c.id==="nda"||c.id==="nata"?"/images/mascot-jee.jpg":c.id==="clat-cuet"?"/images/mascot-law.jpg":"/images/mascot-boards.jpg"} alt={`${c.title} mascot banner`} loading="eager" className="block aspect-[1000/476] h-full w-full object-cover object-center transition duration-500 group-hover:scale-105" />
                 </div>
                 <div className="mt-5 flex items-center justify-between">
                   <span className="text-xs font-extrabold uppercase tracking-[0.18em]" style={{ color: c.accent }}>
