@@ -82,13 +82,14 @@ export const gallery = [
   { src:"/images/gallery-board-revision.jpg", label:"Board revision & mock tests", category:"Events" },
 ];
 
-// Review themes from the Google Business Profile (5.0, 119 reviews) —
-// summarised, not attributed quotes.
+// Real named reviews from the Google Business Profile (5.0, 119 reviews),
+// collected 16 Dec 2026. Short excerpts; verify full reviews on Google Maps.
 export const googleReviews = [
-  { name:"Supportive teachers", when:"Google review theme", text:"Students repeatedly praise friendly, supportive teachers and personal attention in small batches." },
-  { name:"Doubt-clearing sessions", when:"Google review theme", text:"Doubt-clearing is one of the most mentioned strengths on the centre's Google profile." },
-  { name:"Study materials", when:"Google review theme", text:"Comprehensive study materials and regular assessments are highlighted by reviewers." },
-  { name:"NEET & JEE coaching", when:"Google review theme", text:"Competitive-exam coaching, including JEE and NEET preparation, is praised in reviews." },
-  { name:"Personal attention", when:"Google review theme", text:"Small batches and individual attention come up again and again in student feedback." },
-  { name:"5.0 on Google", when:"119 Google reviews", text:"Rated 5.0 on Google with 119 reviews from students in Madhyamgram." },
+  { name:"Joker95", when:"a month ago", text:"Best coaching in Madhyamgram, New Barrackpore & Barasat region. Specially Saturday special classes by Tilotpal sir, Chinmay sir… I got admission in Haldia (CSE). Best NEET–JEE institute." },
+  { name:"Bina Aich", when:"2 months ago", text:"The faculties are very helpful and the owner is genuinely brother-like for students. Recommended for Boards, JEE, NEET and other competitive exams." },
+  { name:"Ananya Sarkar", when:"6 months ago", text:"A homely environment — the teachers gave guidance and renewed hope when I felt discouraged." },
+  { name:"Adarsh Kumar", when:"2 months ago", text:"Wonderful institute for Class 11/12… well structured coaching centre for NEET, JEE… Teachers are friendly & well behaved." },
+  { name:"BOBY GUPTA", when:"9 months ago", text:"Teachers are supportive and knowledgeable, and explain topics simply and clearly." },
+  { name:"Sousaha.123", when:"4 months ago", text:"Helpful guidance and a positive environment — doubts are cleared smoothly." },
+  { name:"Kuheli Debnath", when:"11 months ago", text:"More than just a place for tuition; it feels like a second home." },
 ] as const;

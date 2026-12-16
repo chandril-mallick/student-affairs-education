@@ -659,9 +659,9 @@ Concepts in the notebook, confidence in the examination hall — success built t
               <div><p className="font-display text-2xl font-extrabold leading-none text-navy">5.0 <span className="text-lg text-amberx">★★★★★</span></p><p className="mt-1 text-xs font-bold text-muted">119 Google reviews · verify on Maps</p></div>
             </div>
           </div>
-          <p className="mt-3 max-w-2xl text-sm text-muted">Review themes from our Google Business Profile (5.0 stars, 119 reviews) — supportive teachers, doubt-clearing, study materials and personal attention.</p>
+          <p className="mt-3 max-w-2xl text-sm text-muted">Real reviews from our Google Business Profile (5.0 stars, 119 reviews) — supportive teachers, doubt-clearing, study materials and personal attention.</p>
         </div>
-        <div ref={reviewsRailRef} className="rail tilt-scene mx-auto mt-8 max-w-7xl px-4 pb-2 sm:px-6" aria-label="Google review themes, swipe sideways">
+        <div ref={reviewsRailRef} className="rail tilt-scene mx-auto mt-8 max-w-7xl px-4 pb-2 sm:px-6" aria-label="Real Google reviews, swipe sideways">
           {googleReviews.map((review) => {
             const initials = review.name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
             return (
@@ -678,7 +678,7 @@ Concepts in the notebook, confidence in the examination hall — success built t
                 </div>
                 <p className="mt-4 text-amberx" aria-label="Rated 5 out of 5 stars">★★★★★</p>
                 <blockquote className="mt-2 flex-1 text-sm leading-relaxed text-ink">“{review.text}”</blockquote>
-                <p className="mt-4 flex items-center gap-2 border-t border-border pt-3 text-xs font-bold text-muted"><GoogleG className="h-4 w-4" /> Google review theme</p>
+                <p className="mt-4 flex items-center gap-2 border-t border-border pt-3 text-xs font-bold text-muted"><GoogleG className="h-4 w-4" /> Real Google review</p>
               </article>
             );
           })}
