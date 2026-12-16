@@ -14,17 +14,17 @@ const NAV = [
   ["Contact", "#contact"],
 ] as const;
 
-/* Placeholder logo until the centre shares the real logo: horizontal on
-   light surfaces, stacked light variant in the navy footer. */
+/* Real Student Affairs tree logo: horizontal on light surfaces,
+   stacked light variant in the navy footer/onboarding. */
 function Logo({ variant = "horizontal" }: { variant?: "horizontal" | "stacked" }) {
   return (
     <a href="#home" className="inline-flex shrink-0 items-center" aria-label="Student Affairs Education home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={variant === "stacked" ? "/logo-stacked-light.svg" : "/logo.svg"}
+        src={variant === "stacked" ? "/student-logo-stacked-light.png?v=20261216-logo" : "/student-logo-horizontal.png?v=20261216-logo"}
         alt="Student Affairs Education"
-        width={variant === "stacked" ? 640 : 720}
-        height={variant === "stacked" ? 420 : 160}
+        width={variant === "stacked" ? 894 : 1267}
+        height={variant === "stacked" ? 834 : 360}
         loading="eager" className={`brand-logo w-auto object-contain ${variant === "stacked" ? "h-28 max-w-[240px]" : "h-14 max-w-[300px]"}`}
       />
     </a>
@@ -42,7 +42,7 @@ function MobileFloatingLogo({ visible }: { visible: boolean }) {
     >
       {/* Original logo directly on the header background — no capsule */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img decoding="async" src="/logo.svg" alt="Student Affairs Education" width={720} height={160} className="brand-logo h-10 w-auto max-w-[76vw] object-contain sm:h-11" loading="eager" />
+      <img decoding="async" src="/student-logo-horizontal.png?v=20261216-logo" alt="Student Affairs Education" width={1267} height={360} className="brand-logo h-10 w-auto max-w-[76vw] object-contain sm:h-11" loading="eager" />
     </a>
   );
 }
@@ -158,7 +158,7 @@ function Onboarding({ onDone }: { onDone: (destination?: string) => void }) {
         <div key={step} className="fade-up w-full text-center">
           <div className="mx-auto mb-6 w-fit">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/logo-stacked-light.svg" alt="Student Affairs Education" width={640} height={420} className="brand-logo floating-logo mx-auto h-40 w-auto max-w-[86vw] object-contain sm:h-48" loading="eager" />
+            <img decoding="async" src="/student-logo-stacked-light.png?v=20261216-logo" alt="Student Affairs Education" width={894} height={834} className="brand-logo floating-logo mx-auto h-40 w-auto max-w-[86vw] object-contain sm:h-48" loading="eager" />
           </div>
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-amberx">{s.kicker}</p>
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">{s.title}</h1>

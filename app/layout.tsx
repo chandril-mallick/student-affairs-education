@@ -8,9 +8,9 @@ export const metadata: Metadata = {
   description:
     "Student Affairs Education, Basunagar, Madhyamgram — Classes 9–12 (ICSE, ISC & CBSE) plus NEET, JEE, CLAT, CUET, NDA & NATA preparation. Small batches, personal attention. Rated 5.0 on Google (119 reviews).",
   icons: {
-    icon: "/logo-icon.svg",
-    shortcut: "/logo-icon.svg",
-    apple: "/logo-icon.svg",
+    icon: "/student-favicon-white.png?v=20261216-logo",
+    shortcut: "/student-favicon-white.png?v=20261216-logo",
+    apple: "/apple-touch-icon-white.png?v=20261216-logo",
   },
   openGraph: {
     title: "Student Affairs Education — Boards to NEET & JEE.",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo-stacked.svg",
-        width: 640,
-        height: 520,
+        url: "/og-image-white.png?v=20261216-logo",
+        width: 1200,
+        height: 630,
         alt: "Student Affairs Education logo",
       },
     ],
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     title: "Student Affairs Education — Boards to NEET & JEE.",
     description:
       "Classes 9–12 (ICSE, ISC & CBSE) plus NEET, JEE, CLAT, CUET, NDA & NATA preparation in Madhyamgram.",
-    images: ["/logo-stacked.svg"],
+    images: ["/og-image-white.png?v=20261216-logo"],
   },
 };
 
@@ -47,8 +47,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <head>
         <link rel="preload" as="image" href="/images/hero.jpg" fetchPriority="high" />
-        <link rel="preload" as="image" href="/logo.svg" fetchPriority="high" />
-        <link rel="preload" as="image" href="/logo-stacked-light.svg" />
+        <link rel="preload" as="image" href="/student-logo-horizontal.png?v=20261216-logo" fetchPriority="high" />
+        <link rel="preload" as="image" href="/student-logo-stacked-light.png?v=20261216-logo" />
       </head>
       <body><ImageReload />{children}</body>
     </html>
