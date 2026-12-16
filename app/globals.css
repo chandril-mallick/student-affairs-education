@@ -147,3 +147,16 @@ iframe{max-width:100%}
 /* Mobile aesthetic flat design: side-rounded sections, no heavy cards */
 .aesthetic-side{border-radius:2rem .75rem 2rem .75rem}
 @media(min-width:640px){.aesthetic-side{border-radius:2.5rem 1rem 2.5rem 1rem}}
+
+/* Result 2025 achiever marquee: single cards, slow always-on side scroll.
+   Track holds the row twice; -50% loop is seamless. Pause on hover/touch
+   so parents can read a name; reduced-motion users get a swipeable rail. */
+@keyframes achieverScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.achiever-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.achiever-track{display:flex;width:max-content;animation:achieverScroll var(--achiever-duration,60s) linear infinite;will-change:transform}
+.achiever-track.reverse{animation-direction:reverse}
+.achiever-marquee:hover .achiever-track,.achiever-marquee:active .achiever-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .achiever-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .achiever-track{animation:none}
+}

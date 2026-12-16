@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { courses, filters, faqs, gallery, googleReviews, type Course } from "@/lib/data";
+import { achieverRows, courses, filters, faqs, gallery, googleReviews, type Course } from "@/lib/data";
 
 
 const NAV = [
@@ -186,6 +186,55 @@ function Onboarding({ onDone }: { onDone: (destination?: string) => void }) {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/* Result 2025 achievers: one student per card — photo on top, marks,
+   then name — in slow always-scrolling rows (Class 10 / Class 12 /
+   Competitive). Row duplicated once for a seamless loop; the copy is
+   aria-hidden. Pauses on hover/touch (CSS) so a name can be read. */
+function AchieverMarquee() {
+  const durations = ["62s", "56s", "44s"];
+  return (
+    <div className="mt-10 space-y-7 text-left">
+      {achieverRows.map((row, rowIdx) => (
+        <div key={row.title}>
+          <h3 className="mb-3 flex items-center gap-3 font-display text-sm font-extrabold uppercase tracking-[0.18em] text-amberx">
+            <span aria-hidden="true">★</span> {row.title}
+            <span className="h-px flex-1 bg-white/15" aria-hidden="true" />
+          </h3>
+          <div className="achiever-marquee -mx-4 px-4 sm:-mx-6 sm:px-6" aria-label={`${row.title} achievers`}>
+            <div
+              className={`achiever-track gap-3 sm:gap-4 ${rowIdx === 1 ? "reverse" : ""}`}
+              style={{ "--achiever-duration": durations[rowIdx] } as React.CSSProperties}
+            >
+              {[...row.items, ...row.items].map((s, i) => (
+                <article
+                  key={`${s.name}-${s.marks}-${i}`}
+                  aria-hidden={i >= row.items.length || undefined}
+                  className="w-[148px] shrink-0 rounded-3xl bg-white px-3 pb-4 pt-5 text-center shadow-lg sm:w-[176px]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    decoding="async"
+                    src={s.photo}
+                    alt={i < row.items.length ? `${s.name}, ${row.title}` : ""}
+                    width={320}
+                    height={320}
+                    loading="eager"
+                    className="mx-auto h-24 w-24 rounded-full object-cover ring-4 ring-amberx/70 sm:h-28 sm:w-28"
+                  />
+                  <p className="mt-3 font-display text-lg font-extrabold leading-tight text-navy sm:text-xl">{s.marks}</p>
+                  <p className="mt-1 text-[13px] font-bold leading-snug text-ink">{s.name}</p>
+                  <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-cyanx">{row.title.replace("Result 2025 · ", "")} · 2025</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+      <p className="text-center text-xs font-semibold text-cyansoft">Result 2025 achievers of Student Affairs Education — hover or touch a row to pause and read.</p>
     </div>
   );
 }
@@ -568,10 +617,11 @@ export default function Site() {
       <section data-section="8-results" id="results" className="bg-navy py-10 text-white lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-amberx">Student Achievements</p>
-          <h2 className="mt-3 text-center font-display text-3xl font-extrabold sm:text-4xl">Confidence, built chapter by chapter</h2>
+          <h2 className="mt-3 text-center font-display text-3xl font-extrabold sm:text-4xl">Result 2025 — our achievers</h2>
           <p className="mx-auto mt-4 max-w-2xl text-center text-cyansoft">
-Concepts in the notebook, confidence in the examination hall — success built through clarity, assessments and consistent practice.
+Class 10, Class 12 and competitive-exam achievers of Student Affairs Education — confidence built chapter by chapter, through clarity, assessments and consistent practice.
           </p>
+          <AchieverMarquee />
           <div className="mt-10 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
             <article className="card-lift overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-lg">
               {/* eslint-disable-next-line @next/next/no-img-element */}

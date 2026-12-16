@@ -82,6 +82,48 @@ export const gallery = [
   { src:"/images/gallery-board-revision.jpg", label:"Board revision & mock tests", category:"Events" },
 ];
 
+// Result 2025 achievers from the centre's own results poster (shared
+// 16 Dec 2026). Each photo cropped individually from the poster circles;
+// names/marks exactly as printed. Competitive row repeats five students
+// with their entrance achievement, plus Soumi Dutta.
+export type Achiever = { name: string; marks: string; photo: string };
+const a = (name: string, marks: string, slug: string): Achiever =>
+  ({ name, marks, photo: `/images/achievers/${slug}.jpg?v=20261216-result` });
+
+export const achieverRows: { title: string; items: Achiever[] }[] = [
+  { title: "Result 2025 · Class 10", items: [
+    a("Tanjit Chakladaar", "94.40%", "tanjit-chakladaar"),
+    a("Arrnim Bhattacharya", "90.20%", "arrnim-bhattacharya"),
+    a("Shruti Biswas", "90.20%", "shruti-biswas"),
+    a("Akcchit Shaw", "89.8%", "akcchit-shaw"),
+    a("Sondipan RC", "88.6%", "sondipan-rc"),
+    a("Debomita Routh", "86.40%", "debomita-routh"),
+    a("Abhiraaj Sinharoy", "86.00%", "abhiraaj-sinharoy"),
+    a("Deepjyoti Paul", "81.80%", "deepjyoti-paul"),
+    a("Rudrakshi Mondal", "81.80%", "rudrakshi-mondal"),
+    a("Abhik Malakar", "80.00%", "abhik-malakar"),
+  ]},
+  { title: "Result 2025 · Class 12", items: [
+    a("Soumalya Khasnobish", "92.25%", "soumalya-khasnobish"),
+    a("Sohini Rudra", "91.5%", "sohini-rudra"),
+    a("Ramita Mondal", "90.5%", "ramita-mondal"),
+    a("Ayantika Saha", "90%", "ayantika-saha"),
+    a("Sayani Halder", "88.5%", "sayani-halder"),
+    a("Deepan Mukherjee", "86%", "deepan-mukherjee"),
+    a("Sayan Paul", "82.50%", "sayan-paul"),
+    a("Saswati Dutta", "76.6%", "saswati-dutta"),
+    a("Jibangsa Goswami", "76%", "jibangsa-goswami"),
+  ]},
+  { title: "Result 2025 · Competitive", items: [
+    a("Sayani Halder", "JEE + CUET Rank Holder", "sayani-halder"),
+    a("Soumi Dutta", "CLAT–LLB", "soumi-dutta"),
+    a("Soumalya Khasnobish", "JEE Rank Holder · Biotech", "soumalya-khasnobish"),
+    a("Sayan Paul", "WBJEE 2025 · CSE", "sayan-paul"),
+    a("Ramita Mondal", "CUET 2025", "ramita-mondal"),
+    a("Ayantika Saha", "CUCET 2025", "ayantika-saha"),
+  ]},
+];
+
 // Real named reviews from the Google Business Profile (5.0, 119 reviews),
 // collected 16 Dec 2026. Short excerpts; verify full reviews on Google Maps.
 export const googleReviews = [
