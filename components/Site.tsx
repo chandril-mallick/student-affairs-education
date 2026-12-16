@@ -326,7 +326,7 @@ export default function Site() {
               <span className="absolute left-3 top-3 z-10 rounded-2xl bg-white/95 px-3 py-1.5 text-xs font-extrabold text-navy shadow-lg sm:left-4 sm:top-4 sm:px-4 sm:py-2 sm:text-sm">★ 5.0 <span className="font-semibold text-muted">· 119 reviews</span></span>
               <span className="absolute bottom-14 right-3 z-10 rounded-2xl bg-navy/90 px-3 py-1.5 text-xs font-extrabold text-white shadow-lg ring-1 ring-cyanx/40 sm:right-4 sm:px-4 sm:py-2 sm:text-sm">Concepts · Practice · Mock Tests · Results</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/hero.jpg" alt="Students learning at Student Affairs Education, Madhyamgram" className="aspect-[16/10] w-full bg-mist object-cover object-center" loading="eager" fetchPriority="high" />
+              <img decoding="async" src="/images/real-classroom.jpg?v=20261216-real" alt="Students learning at Student Affairs Education, Madhyamgram" className="aspect-[16/10] w-full bg-mist object-cover object-center" loading="eager" fetchPriority="high" />
               <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-muted">Students at work — concepts, practice and board preparation in Madhyamgram</figcaption>
             </figure>
           </div>
@@ -347,7 +347,7 @@ export default function Site() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <figure className="overflow-hidden rounded-3xl shadow-xl shadow-navy/10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/about-students.jpg" alt="Students learning together at Student Affairs Education" className="aspect-[16/10] h-full w-full bg-mist object-cover object-center" loading="eager" />
+            <img decoding="async" src="/images/real-signboard.jpg?v=20261216-real" alt="Students learning together at Student Affairs Education" className="aspect-[16/10] h-full w-full bg-mist object-cover object-center" loading="eager" />
             <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-muted">
               Classroom moments at Student Affairs Education, Basunagar, Madhyamgram.
             </figcaption>
@@ -378,15 +378,18 @@ export default function Site() {
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <figure className="aesthetic-side relative min-h-[300px] overflow-hidden sm:min-h-[380px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/teacher.jpg?v=20261216-3" alt="Teaching at the whiteboard at Student Affairs Education" className="absolute inset-0 h-full w-full bg-mist object-cover object-center" loading="eager" />
+            <img decoding="async" src="/images/real-interior.jpg?v=20261216-real" alt="Teaching at the whiteboard at Student Affairs Education" className="absolute inset-0 h-full w-full bg-mist object-cover object-center" loading="eager" />
           </figure>
           <div className="px-1 sm:px-2">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyanx">Meet Your Mentors</p>
-            <h3 className="mt-3 font-display text-3xl font-extrabold text-navy sm:text-4xl">Supportive Faculty Team</h3>
+            <h3 className="mt-3 font-display text-3xl font-extrabold text-navy sm:text-4xl">Meet the Faculty</h3>
             <p className="mt-1 font-semibold text-tealx">Classes 9–12 Boards · NEET · JEE · CLAT · CUET · NDA · NATA</p>
             <p className="mt-5 leading-relaxed text-muted">
               Our teachers turn difficult chapters into clear, practised steps — with small batches, personal attention and doubt-clearing sessions. Supportive teaching is what students mention again and again in our 119 Google reviews.
             </p>
+            <ul className="mt-5 grid gap-2 text-sm font-bold text-navy sm:grid-cols-2">
+              {[["Mr. P. Palit","Mathematics · JEE · NDA · NATA"],["Mr. B. Das","Physics · NEET · JEE"],["Mr. C. Aich","Chemistry · NEET · JEE"],["Mr. S. Saha","Biology · NEET"],["Mr. T. Acharya","Law · CLAT · LLB · CUET"],["Mr. N. Ghosh","Academic Counsellor · College Admission"]].map(([n,sub])=>(<li key={n} className="border-l-4 border-amberx bg-mist px-3 py-2">{n}<span className="block text-xs font-semibold text-muted">{sub}</span></li>))}
+            </ul>
             <dl className="mt-7 grid gap-x-8 gap-y-5 text-sm sm:grid-cols-2">
               {[
                 ["Boards", "ICSE · ISC · CBSE — Classes 9–12", <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></>],
@@ -449,6 +452,11 @@ export default function Site() {
           <div ref={coursesRailRef} className="rail tilt-scene -mx-4 mt-4 px-4 sm:-mx-6 sm:px-6" aria-label="Courses carousel">
             {visibleCourses.map((c) => (
               <article key={c.id} className="fade-up clean-card flex w-[min(78vw,300px)] flex-col p-4 sm:w-[310px]">
+                <div className="group relative -mx-4 -mt-4 mb-4 overflow-hidden">
+                  <img decoding="async" src={c.id==="neet"?"/images/mascot-neet.jpg":c.id==="jee"||c.id==="nda"||c.id==="nata"?"/images/mascot-jee.jpg":c.id==="clat-cuet"?"/images/mascot-law.jpg":"/images/mascot-boards.jpg"} alt={`${c.title} mascot banner`} loading="eager" className="aspect-[16/7] w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <img src="/student-logo-horizontal.png?v=20261216-logo" alt="" aria-hidden="true" className="absolute left-2 top-2 h-7 w-auto rounded bg-white/90 px-1 object-contain" />
+                  <span className="absolute bottom-2 left-2 rounded-full bg-navy/85 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-white">{c.title.split("—")[0]}</span>
+                </div>
                 <div className="flex items-center justify-between">
                   <span className="rounded-full px-3 py-1 text-xs font-extrabold text-navy" style={{ background: c.accent, color: c.accent === "#C9A227" ? "#0B1F4A" : "#FFFFFF" }}>
                     {c.category}
@@ -484,6 +492,7 @@ export default function Site() {
       </section>
 
       {/* METHODOLOGY (Section 5) */}
+      <section className="bg-mist py-12"><div className="mx-auto max-w-7xl px-4 sm:px-6"><p className="eyebrow mx-auto flex w-fit bg-amberx/20 text-navy">Preparation Resources</p><h2 className="mt-3 text-center font-display text-3xl font-extrabold text-navy">Learn. Practise. Revise. Repeat.</h2><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[["Study Material","Chapter notes & printed material for boards and entrances."],["Mock Tests","Regular mocks in exam pattern with analysis."],["PYQ Practice","Previous-year questions solved step by step."],["Doubt Sessions","Personal doubt-clearing in small batches."]].map(([t,d])=>(<article key={t} className="bg-white p-5"><h3 className="font-display font-extrabold text-navy">{t}</h3><p className="mt-2 text-sm text-muted">{d}</p></article>))}</div></div></section>
       <section data-section="5-methodology" id="methodology" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <p className="eyebrow mx-auto flex w-fit bg-cyanx/10 text-cyanx">The Student Affairs Method</p>
         <h2 className="mt-3 text-center font-display text-3xl font-extrabold text-navy sm:text-4xl">How learning clicks here</h2>
@@ -566,7 +575,7 @@ Concepts in the notebook, confidence in the examination hall — success built t
           <div className="mt-10 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
             <article className="card-lift overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-lg">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/gallery-students.jpg" alt="Students at Student Affairs Education" loading="eager" className="aspect-[4/5] w-full object-cover object-top" />
+              <img decoding="async" src="/images/real-certificates.jpg?v=20261216-real" alt="Students at Student Affairs Education" loading="eager" className="aspect-[4/5] w-full object-cover object-top" />
               <div className="p-5">
                 <span className="rounded-full bg-amberx px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-navy">Classes 9–12 · Boards + Competitive</span>
                 <h3 className="mt-3 font-display text-lg font-extrabold leading-snug text-navy">Your Path to Success</h3>

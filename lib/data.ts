@@ -75,11 +75,11 @@ export const faqs = [
 ];
 
 export const gallery = [
-  { src:"/images/gallery-classroom.jpg", label:"Classroom learning at Student Affairs", category:"Students" },
-  { src:"/images/gallery-students.jpg", label:"Students learning together", category:"Students" },
-  { src:"/images/gallery-maths.jpg", label:"Mathematics practice", category:"Achievements" },
+  { src:"/images/real-classroom.jpg?v=20261216-real", label:"Real classroom at Student Affairs", category:"Students" },
+  { src:"/images/real-signboard.jpg?v=20261216-real", label:"Student Affairs Education, Basunagar", category:"Events" },
+  { src:"/images/real-certificates.jpg?v=20261216-real", label:"Certificates & achievements wall", category:"Achievements" },
+  { src:"/images/real-interior.jpg?v=20261216-real", label:"Inside the centre", category:"Students" },
   { src:"/images/gallery-board-revision.jpg", label:"Board revision & mock tests", category:"Events" },
-  { src:"/images/about-students.jpg", label:"Life at Student Affairs Education", category:"Events" },
 ];
 
 // Review themes from the Google Business Profile (5.0, 119 reviews) —
