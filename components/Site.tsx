@@ -68,7 +68,7 @@ function ContactIcon({ kind }: { kind: string }) {
     Hours: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></>,
   };
   return (
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-navy text-amberx" aria-hidden="true">
+    <span className="grid h-11 w-11 shrink-0 place-items-center text-cyanx" aria-hidden="true">
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[kind] ?? paths.Address}</svg>
     </span>
   );
@@ -165,7 +165,7 @@ function Onboarding({ onDone }: { onDone: (destination?: string) => void }) {
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-cyansoft">{s.text}</p>
           <p className="mt-6 font-mono text-2xl font-bold text-amberx">{s.formula}</p>
           <ul className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Highlights">
-            {s.chips.map((chip) => <li key={chip} className="rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white ring-1 ring-white/15">{chip}</li>)}
+            {s.chips.map((chip) => <li key={chip} className="text-xs font-bold uppercase tracking-wider text-cyansoft">{chip}</li>)}
           </ul>
           <div className="mt-8 flex items-center justify-center gap-2" aria-label={`Step ${step + 1} of 3`}>
             {onboardingScreens.map((screen, i) => (
@@ -195,7 +195,7 @@ function Onboarding({ onDone }: { onDone: (destination?: string) => void }) {
    stacks on mobile. Figures exactly as on the centre's poster. */
 function TopperHighlight() {
   return (
-    <article className="mx-auto mt-10 grid max-w-4xl overflow-hidden rounded-[1.75rem] bg-white text-left text-ink shadow-lg md:grid-cols-[300px_1fr]">
+    <article className="mx-auto mt-12 grid max-w-5xl items-center gap-8 text-left md:grid-cols-[340px_1fr] md:gap-12">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         decoding="async"
@@ -204,28 +204,26 @@ function TopperHighlight() {
         width={594}
         height={894}
         loading="eager"
-        className="h-80 w-full object-cover object-top md:h-full md:min-h-[380px]"
+        className="h-[26rem] w-full object-cover object-top md:h-[30rem]"
       />
-      <div className="p-6 sm:p-8">
-        <span className="rounded-full bg-amberx px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-navy">
-          ★ Our Proud Topper · {neetTopper.exam}
-        </span>
-        <h3 className="mt-4 font-display text-2xl font-extrabold text-navy sm:text-3xl">{neetTopper.name}</h3>
-        <p className="mt-1 text-sm font-semibold text-muted">Your hard work, our pride — heartiest congratulations!</p>
+      <div>
+        <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-amberx">★ Our Proud Topper · {neetTopper.exam}</p>
+        <h3 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">{neetTopper.name}</h3>
+        <p className="mt-1 text-sm font-semibold text-cyansoft">Your hard work, our pride — heartiest congratulations!</p>
         <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.2em] text-cyanx">All India Rank</p>
-        <p className="font-display text-6xl font-extrabold leading-none text-navy sm:text-7xl">
+        <p className="font-display text-7xl font-extrabold leading-none text-white sm:text-8xl">
           {neetTopper.rank}
           <span className="ml-3 align-middle text-base font-extrabold uppercase tracking-wide text-amberx">{neetTopper.exam}</span>
         </p>
-        <dl className="mt-6 grid grid-cols-3 divide-x divide-border border-t border-border pt-5 text-center">
+        <dl className="mt-8 grid grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-6 text-center">
           {[
             ["Marks", neetTopper.marks],
             ["Percentile", neetTopper.percentile],
             ["Category", neetTopper.category],
           ].map(([label, value]) => (
             <div key={label} className="px-2">
-              <dt className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-muted">{label}</dt>
-              <dd className="mt-1 font-display text-base font-extrabold text-navy sm:text-xl">{value}</dd>
+              <dt className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-cyansoft">{label}</dt>
+              <dd className="mt-1 font-display text-base font-extrabold text-white sm:text-xl">{value}</dd>
             </div>
           ))}
         </dl>
@@ -257,7 +255,7 @@ function AchieverMarquee() {
                 <article
                   key={`${s.name}-${s.marks}-${i}`}
                   aria-hidden={i >= row.items.length || undefined}
-                  className="w-[148px] shrink-0 rounded-3xl bg-white px-3 pb-4 pt-5 text-center shadow-lg sm:w-[176px]"
+                  className="w-[164px] shrink-0 text-center sm:w-[196px]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -267,11 +265,11 @@ function AchieverMarquee() {
                     width={320}
                     height={320}
                     loading="eager"
-                    className="mx-auto h-24 w-24 rounded-full object-cover ring-4 ring-amberx/70 sm:h-28 sm:w-28"
+                    className="mx-auto h-36 w-36 rounded-full object-cover ring-2 ring-amberx sm:h-44 sm:w-44"
                   />
-                  <p className="mt-3 font-display text-lg font-extrabold leading-tight text-navy sm:text-xl">{s.marks}</p>
-                  <p className="mt-1 text-[13px] font-bold leading-snug text-ink">{s.name}</p>
-                  <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-cyanx">{s.tag ?? `${row.title.replace("Result 2025 · ", "")} · 2025`}</p>
+                  <p className="mt-4 font-display text-xl font-extrabold leading-tight text-white sm:text-2xl">{s.marks}</p>
+                  <p className="mt-1 text-sm font-bold leading-snug text-white">{s.name}</p>
+                  <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-amberx">{s.tag ?? `${row.title.replace("Result 2025 · ", "")} · 2025`}</p>
                 </article>
               ))}
             </div>
@@ -358,7 +356,7 @@ export default function Site() {
       <MobileFloatingLogo visible={logoVisible && !showOnboarding} />
 
       {/* Desktop NAV */}
-      <header className="sticky top-0 z-50 hidden border-b border-border bg-white shadow-sm shadow-navy/5 lg:block">
+      <header className="sticky top-0 z-50 hidden border-b border-border bg-white lg:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-3">
           <Logo />
           <nav className="flex items-center gap-1" aria-label="Primary">
@@ -389,7 +387,7 @@ export default function Site() {
         </div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pb-12 pt-28 sm:gap-8 sm:px-6 sm:pb-16 sm:pt-32 lg:grid-cols-2 lg:pb-24 lg:pt-16">
           <div className="fade-up relative z-10">
-            <p className="inline-flex items-center gap-2 rounded-full bg-amberx/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-navy ring-1 ring-amberx/50">
+            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-cyanx">
               Classes 9–12 · NEET · JEE · CLAT · CUET
             </p>
             <h1 className="text-balance mt-5 font-display text-[clamp(2.35rem,11vw,4.5rem)] font-extrabold leading-[1.02] tracking-tight">
@@ -407,7 +405,7 @@ export default function Site() {
                 Enroll Now →
               </a>
             </div>
-            <a href="#reviews" className="mt-7 flex w-fit max-w-full items-center gap-3 rounded-full bg-white py-2 pl-3 pr-4 text-navy shadow-md ring-1 ring-border">
+            <a href="#reviews" className="mt-7 flex w-fit max-w-full items-center gap-3 text-navy">
               <GoogleG className="h-6 w-6 shrink-0" />
               <span className="text-sm font-extrabold">5.0 <span className="text-amberx">★★★★★</span></span>
               <span className="truncate text-xs font-semibold text-muted">119 Google reviews</span>
@@ -415,12 +413,10 @@ export default function Site() {
             <p className="mt-4 text-sm font-semibold text-muted">Class 9 Foundation → Class 12 Boards → NEET · JEE · CLAT · CUET · NDA · NATA</p>
           </div>
           <div className="relative">
-            <figure className="relative overflow-hidden rounded-[1.75rem] bg-mist ring-2 ring-amberx shadow-xl shadow-navy/15">
-              <span className="absolute left-3 top-3 z-10 rounded-2xl bg-white/95 px-3 py-1.5 text-xs font-extrabold text-navy shadow-lg sm:left-4 sm:top-4 sm:px-4 sm:py-2 sm:text-sm">★ 5.0 <span className="font-semibold text-muted">· 119 reviews</span></span>
-              <span className="absolute bottom-14 right-3 z-10 rounded-2xl bg-navy/90 px-3 py-1.5 text-xs font-extrabold text-white shadow-lg ring-1 ring-cyanx/40 sm:right-4 sm:px-4 sm:py-2 sm:text-sm">Concepts · Practice · Mock Tests · Results</span>
+            <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/real-classroom.jpg?v=20261216-real" alt="Students learning at Student Affairs Education, Madhyamgram" className="aspect-[16/10] w-full bg-mist object-cover object-center" loading="eager" fetchPriority="high" />
-              <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-muted">Students at work — concepts, practice and board preparation in Madhyamgram</figcaption>
+              <img decoding="async" src="/images/real-classroom.jpg?v=20261216-real" alt="Students learning at Student Affairs Education, Madhyamgram" className="aspect-[4/3] w-full object-cover object-center sm:aspect-[16/11]" loading="eager" fetchPriority="high" />
+              <figcaption className="pt-3 text-xs font-semibold text-muted">★ 5.0 · 119 Google reviews — students at work — concepts, practice and board preparation in Madhyamgram</figcaption>
             </figure>
           </div>
         </div>
@@ -438,10 +434,10 @@ export default function Site() {
       {/* ABOUT (Section 2) */}
       <section data-section="2-about" id="about" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-2">
-          <figure className="overflow-hidden rounded-3xl shadow-xl shadow-navy/10">
+          <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/real-signboard.jpg?v=20261216-real" alt="Students learning together at Student Affairs Education" className="aspect-[16/10] h-full w-full bg-mist object-cover object-center" loading="eager" />
-            <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-muted">
+            <img decoding="async" src="/images/real-signboard.jpg?v=20261216-real" alt="Student Affairs Education centre, Basunagar, Madhyamgram" className="aspect-[4/3] w-full object-cover object-center" loading="eager" />
+            <figcaption className="pt-3 text-xs font-semibold text-muted">
               Classroom moments at Student Affairs Education, Basunagar, Madhyamgram.
             </figcaption>
           </figure>
@@ -456,7 +452,7 @@ export default function Site() {
             <ul className="mt-6 space-y-3 font-semibold text-ink">
               {["Classes 9–10 — ICSE & CBSE board foundation", "Classes 11–12 — ISC & CBSE Physics, Chemistry, Biology & Maths", "NEET · JEE · CLAT · CUET · NDA · NATA preparation", "Small batches, study materials, mock tests & doubt-clearing"].map((t) => (
                 <li key={t} className="flex gap-3">
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-cyanx/15 text-sm text-cyanx">✓</span>
+                  <span className="mt-0.5 shrink-0 font-extrabold text-cyanx">✓</span>
                   {t}
                 </li>
               ))}
@@ -469,9 +465,9 @@ export default function Site() {
       {/* TANMOY SIR (Section 3) */}
       <section data-section="3-teacher" id="teacher" className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:pb-24">
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
-          <figure className="aesthetic-side relative min-h-[300px] overflow-hidden sm:min-h-[380px]">
+          <figure className="relative min-h-[340px] sm:min-h-[460px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src="/images/real-interior.jpg?v=20261216-real" alt="Teaching at the whiteboard at Student Affairs Education" className="absolute inset-0 h-full w-full bg-mist object-cover object-center" loading="eager" />
+            <img decoding="async" src="/images/real-interior.jpg?v=20261216-real" alt="Teaching at the whiteboard at Student Affairs Education" className="absolute inset-0 h-full w-full object-cover object-center" loading="eager" />
           </figure>
           <div className="px-1 sm:px-2">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyanx">Meet Your Mentors</p>
@@ -481,7 +477,7 @@ export default function Site() {
               Our teachers turn difficult chapters into clear, practised steps — with small batches, personal attention and doubt-clearing sessions. Supportive teaching is what students mention again and again in our 119 Google reviews.
             </p>
             <ul className="mt-5 grid gap-2 text-sm font-bold text-navy sm:grid-cols-2">
-              {[["Mr. P. Palit","Mathematics · JEE · NDA · NATA"],["Mr. B. Das","Physics · NEET · JEE"],["Mr. C. Aich","Chemistry · NEET · JEE"],["Mr. S. Saha","Biology · NEET"],["Mr. T. Acharya","Law · CLAT · LLB · CUET"],["Mr. N. Ghosh","Academic Counsellor · College Admission"]].map(([n,sub])=>(<li key={n} className="border-l-4 border-amberx bg-mist px-3 py-2">{n}<span className="block text-xs font-semibold text-muted">{sub}</span></li>))}
+              {[["Mr. P. Palit","Mathematics · JEE · NDA · NATA"],["Mr. B. Das","Physics · NEET · JEE"],["Mr. C. Aich","Chemistry · NEET · JEE"],["Mr. S. Saha","Biology · NEET"],["Mr. T. Acharya","Law · CLAT · LLB · CUET"],["Mr. N. Ghosh","Academic Counsellor · College Admission"]].map(([n,sub])=>(<li key={n} className="border-t-2 border-amberx pt-2.5">{n}<span className="block text-xs font-semibold text-muted">{sub}</span></li>))}
             </ul>
             <dl className="mt-7 grid gap-x-8 gap-y-5 text-sm sm:grid-cols-2">
               {[
@@ -491,7 +487,7 @@ export default function Site() {
                 ["Approach", "Small batches · assessments · mock tests", <><circle cx="12" cy="12" r="8.5" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></>],
               ].map(([k, v, icon]) => (
                 <div key={k as string} className="flex gap-3.5">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-amberx/20 text-navy" aria-hidden="true">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center text-cyanx" aria-hidden="true">
                     <LineIcon d={icon as React.ReactNode} />
                   </span>
                   <div className="min-w-0 pt-0.5">
@@ -534,7 +530,7 @@ export default function Site() {
                 aria-selected={filter === f}
                 onClick={() => setFilter(f)}
                 className={`min-h-[44px] shrink-0 rounded-full px-5 text-sm font-bold transition ${
-                  filter === f ? "bg-navy text-white" : "bg-mist text-ink ring-1 ring-border hover:ring-cyanx"
+                  filter === f ? "bg-navy text-white" : "text-navy underline decoration-border decoration-2 underline-offset-8 hover:decoration-amberx"
                 }`}
               >
                 {f}
@@ -542,22 +538,20 @@ export default function Site() {
             ))}
           </div>
           <p className="mt-6 text-center text-xs font-bold uppercase tracking-widest text-muted lg:hidden">Swipe to explore courses →</p>
-          <div ref={coursesRailRef} className="rail tilt-scene -mx-4 mt-4 px-4 sm:-mx-6 sm:px-6" aria-label="Courses carousel">
+          <div ref={coursesRailRef} className="rail -mx-4 mt-4 gap-8 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14 lg:overflow-visible lg:px-0" aria-label="Courses">
             {visibleCourses.map((c) => (
-              <article key={c.id} className="fade-up clean-card flex w-[min(78vw,300px)] flex-col p-4 sm:w-[310px]">
-                <div className="group relative -mx-4 -mt-4 mb-4 overflow-hidden">
-                  <img decoding="async" src={c.id==="neet"?"/images/mascot-neet.jpg":c.id==="jee"||c.id==="nda"||c.id==="nata"?"/images/mascot-jee.jpg":c.id==="clat-cuet"?"/images/mascot-law.jpg":"/images/mascot-boards.jpg"} alt={`${c.title} mascot banner`} loading="eager" className="aspect-[16/7] w-full object-cover transition duration-500 group-hover:scale-105" />
-                  <img src="/student-logo-horizontal.png?v=20261216-logo" alt="" aria-hidden="true" className="absolute left-2 top-2 h-7 w-auto rounded bg-white/90 px-1 object-contain" />
-                  <span className="absolute bottom-2 left-2 rounded-full bg-navy/85 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-white">{c.title.split("—")[0]}</span>
+              <article key={c.id} className="fade-up flex w-[min(84vw,340px)] flex-col sm:w-[350px] lg:w-auto">
+                <div className="group overflow-hidden">
+                  <img decoding="async" src={c.id==="neet"?"/images/mascot-neet.jpg":c.id==="jee"||c.id==="nda"||c.id==="nata"?"/images/mascot-jee.jpg":c.id==="clat-cuet"?"/images/mascot-law.jpg":"/images/mascot-boards.jpg"} alt={`${c.title} mascot banner`} loading="eager" className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" />
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full px-3 py-1 text-xs font-extrabold text-navy" style={{ background: c.accent, color: c.accent === "#C9A227" ? "#0B1F4A" : "#FFFFFF" }}>
+                <div className="mt-5 flex items-center justify-between">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.18em]" style={{ color: c.accent }}>
                     {c.category}
                   </span>
                   <span className="text-xs font-bold uppercase tracking-wider text-muted">{c.klass}</span>
                 </div>
                 <h3 className="mt-4 font-display text-xl font-extrabold leading-snug text-navy">{c.title}</h3>
-                <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">{c.description}</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{c.description}</p>
                 <ul className="mt-3 space-y-1 text-sm font-semibold text-ink">
                   {c.outcomes.slice(0,1).map((o) => (
                     <li key={o}>✓ {o}</li>
@@ -566,7 +560,7 @@ export default function Site() {
                 <p className="mt-3 text-xs font-bold text-tealx">{c.level}</p>
                 <p className="mt-1 text-sm font-extrabold text-navy">₹{c.fee.toLocaleString("en-IN")}<span className="text-xs font-bold text-muted">/month indicative · final fee by centre</span></p>
                 <div className="mt-4 flex gap-2">
-                  <button onClick={() => setSelected(c)} className="min-h-[42px] flex-1 rounded-full font-display text-sm font-extrabold text-navy ring-2 ring-navy transition hover:bg-navy hover:text-white">
+                  <button onClick={() => setSelected(c)} className="min-h-[42px] flex-1 font-display text-sm font-extrabold text-navy underline decoration-amberx decoration-2 underline-offset-4">
                     View Details
                   </button>
                   <a
@@ -579,13 +573,13 @@ export default function Site() {
               </article>
             ))}
           </div>
-          <CarouselControls targetRef={coursesRailRef} label="courses" />
+          <div className="lg:hidden"><CarouselControls targetRef={coursesRailRef} label="courses" /></div>
           {visibleCourses.length === 0 && <p className="mt-10 text-center font-semibold text-muted">No course in this category yet — try All Courses.</p>}
         </div>
       </section>
 
       {/* METHODOLOGY (Section 5) */}
-      <section className="bg-mist py-12"><div className="mx-auto max-w-7xl px-4 sm:px-6"><p className="eyebrow mx-auto flex w-fit bg-amberx/20 text-navy">Preparation Resources</p><h2 className="mt-3 text-center font-display text-3xl font-extrabold text-navy">Learn. Practise. Revise. Repeat.</h2><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[["Study Material","Chapter notes & printed material for boards and entrances."],["Mock Tests","Regular mocks in exam pattern with analysis."],["PYQ Practice","Previous-year questions solved step by step."],["Doubt Sessions","Personal doubt-clearing in small batches."]].map(([t,d])=>(<article key={t} className="bg-white p-5"><h3 className="font-display font-extrabold text-navy">{t}</h3><p className="mt-2 text-sm text-muted">{d}</p></article>))}</div></div></section>
+      <section className="bg-mist py-12"><div className="mx-auto max-w-7xl px-4 sm:px-6"><p className="eyebrow mx-auto flex w-fit bg-amberx/20 text-navy">Preparation Resources</p><h2 className="mt-3 text-center font-display text-3xl font-extrabold text-navy">Learn. Practise. Revise. Repeat.</h2><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[["Study Material","Chapter notes & printed material for boards and entrances."],["Mock Tests","Regular mocks in exam pattern with analysis."],["PYQ Practice","Previous-year questions solved step by step."],["Doubt Sessions","Personal doubt-clearing in small batches."]].map(([t,d])=>(<article key={t} className="border-t-4 border-amberx pt-5"><h3 className="font-display font-extrabold text-navy">{t}</h3><p className="mt-2 text-sm text-muted">{d}</p></article>))}</div></div></section>
       <section data-section="5-methodology" id="methodology" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <p className="eyebrow mx-auto flex w-fit bg-cyanx/10 text-cyanx">The Student Affairs Method</p>
         <h2 className="mt-3 text-center font-display text-3xl font-extrabold text-navy sm:text-4xl">How learning clicks here</h2>
@@ -596,7 +590,7 @@ export default function Site() {
             ["03", "Clear Every Doubt", "Dedicated doubt-clearing and personal attention in small batches."],
             ["04", "Test, Revise, Succeed", "Mock tests, previous-year questions and revision cycles before boards and competitive exams."],
           ].map(([n, t, d]) => (
-            <li key={n} className="aesthetic-side relative w-[min(74vw,280px)] border-l-4 border-amberx bg-white py-6 pl-6 pr-5 sm:w-[280px] lg:w-auto">
+            <li key={n} className="relative w-[min(74vw,280px)] border-t-4 border-amberx pt-6 pr-4 sm:w-[280px] lg:w-auto">
               <span className="font-mono text-4xl font-extrabold text-cyanx/35">{n}</span>
               <h3 className="mt-3 font-display text-lg font-extrabold text-navy">{t}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
@@ -611,7 +605,7 @@ export default function Site() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="eyebrow mx-auto flex w-fit bg-cyanx/10 text-cyanx">Why Student Affairs Education</p>
         <h2 className="mt-3 text-center font-display text-3xl font-extrabold text-navy">Why students choose us</h2>
-        <div ref={whyRailRef} className="rail tilt-scene -mx-4 mt-8 px-4 sm:-mx-6 sm:px-6" aria-label="Why choose Student Affairs Education carousel">
+        <div ref={whyRailRef} className="rail -mx-4 mt-8 gap-8 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-x-8 lg:gap-y-12 lg:overflow-visible lg:px-0" aria-label="Why choose Student Affairs Education">
           {[
             ["∑", "Strong Concepts", "Physics, Chemistry, Biology and Maths taught concept-first, chapter by chapter."],
             ["◎", "Small Batches", "Personalized attention so no student is left behind."],
@@ -622,14 +616,14 @@ export default function Site() {
             ["★", "5.0★ on Google", "119 Google reviews from students in Madhyamgram."],
             ["♡", "Supportive Teachers", "Friendly guidance and encouragement at every step."],
           ].map(([icon, t, d]) => (
-            <div key={t} className="tilt-card clean-card w-[min(76vw,290px)] p-5 sm:w-[290px]">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-cyanx/15 text-xl font-extrabold text-cyanx" aria-hidden="true">{icon}</div>
+            <div key={t} className="w-[min(76vw,290px)] border-t-2 border-border pt-5 sm:w-[290px] lg:w-auto">
+              <div className="text-3xl font-extrabold text-cyanx" aria-hidden="true">{icon}</div>
               <h4 className="mt-4 font-display font-extrabold text-navy">{t}</h4>
               <p className="mt-1.5 text-sm text-muted">{d}</p>
             </div>
           ))}
         </div>
-        <CarouselControls targetRef={whyRailRef} label="why choose Student Affairs Education" />
+        <div className="lg:hidden"><CarouselControls targetRef={whyRailRef} label="why choose Student Affairs Education" /></div>
         </div>
       </section>
 
@@ -647,10 +641,10 @@ export default function Site() {
             ["/images/diagram-biology.svg", "Biology", "NCERT concepts & diagrams — NEET focus"],
             ["/images/diagram-maths.svg", "Mathematics", "Practice, speed & board-ready answers"],
           ].map(([src, title, text]) => (
-            <figure key={src} className="card-lift w-[min(82vw,340px)] shrink-0 overflow-hidden rounded-[1.75rem] bg-navy shadow-lg sm:w-[46vw] lg:w-auto lg:max-w-none">
+            <figure key={src} className="w-[min(84vw,360px)] shrink-0 sm:w-[46vw] lg:w-auto lg:max-w-none">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src={src} alt={`${title} subject diagram`} loading="eager" className="aspect-[10/7] w-full object-cover" />
-              <figcaption className="p-5"><span className="block font-display font-extrabold text-white">{title}</span><span className="mt-1 block text-sm text-cyansoft">{text}</span></figcaption>
+              <img decoding="async" src={src} alt={`${title} subject diagram`} loading="eager" className="aspect-[4/3] w-full object-cover" />
+              <figcaption className="pt-4"><span className="block font-display text-lg font-extrabold text-navy">{title}</span><span className="mt-1 block text-sm leading-relaxed text-muted">{text}</span></figcaption>
             </figure>
           ))}
         </div>
@@ -667,38 +661,38 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
           </p>
           <TopperHighlight />
           <AchieverMarquee />
-          <div className="mt-10 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
-            <article className="card-lift overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-lg">
+          <div className="mt-14 grid gap-x-8 gap-y-12 text-left sm:grid-cols-2 lg:grid-cols-4">
+            <article>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src="/images/real-certificates.jpg?v=20261216-real" alt="Students at Student Affairs Education" loading="eager" className="aspect-[4/5] w-full object-cover object-top" />
-              <div className="p-5">
-                <span className="rounded-full bg-amberx px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-navy">Classes 9–12 · Boards + Competitive</span>
-                <h3 className="mt-3 font-display text-lg font-extrabold leading-snug text-navy">Your Path to Success</h3>
-                <ul className="mt-3 divide-y divide-border text-sm">
+              <img decoding="async" src="/images/real-certificates.jpg?v=20261216-real" alt="Students at Student Affairs Education" loading="eager" className="aspect-[4/3] w-full object-cover object-top" />
+              <div className="pt-5">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-amberx">Classes 9–12 · Boards + Competitive</p>
+                <h3 className="mt-3 font-display text-xl font-extrabold leading-snug text-white">Your Path to Success</h3>
+                <ul className="mt-3 divide-y divide-white/15 text-sm">
                   {[["9–10", "Board Foundation", "ICSE · CBSE", "Concepts + tests"], ["11–12", "Science & Boards", "ISC · CBSE", "PYQs + mock tests"], ["Entrance", "NEET · JEE · CLAT · CUET", "NDA · NATA", "Mock-test practice"]].map(([rank, name, school, marks]) => (
-                    <li key={rank} className="flex items-center justify-between gap-3 py-2"><span><span className="block font-bold text-navy">{rank} · {name}</span><span className="block text-xs font-semibold text-muted">{school}</span></span><span className="shrink-0 font-display font-extrabold text-cyanx">{marks}</span></li>
+                    <li key={rank} className="flex items-center justify-between gap-3 py-2"><span><span className="block font-bold text-white">{rank} · {name}</span><span className="block text-xs font-semibold text-cyansoft">{school}</span></span><span className="shrink-0 font-display font-extrabold text-amberx">{marks}</span></li>
                   ))}
                 </ul>
-                <p className="mt-2 text-xs leading-relaxed text-muted">Your track at Student Affairs Education, Madhyamgram — boards to competitive exams.</p>
+                <p className="mt-2 text-xs leading-relaxed text-cyansoft">Your track at Student Affairs Education, Madhyamgram — boards to competitive exams.</p>
               </div>
             </article>
             {[
               ["/images/gallery-maths.jpg", "Mathematics · Classes 9–12", "Practice that fetches marks", "Step-by-step problem practice presented exactly as board examiners reward."],
               ["/images/gallery-board-revision.jpg", "Board Preparation", "Revise. Practise. Present.", "Previous-year questions, model tests and answer-writing practice before ICSE, ISC & CBSE boards."],
             ].map(([src, tag, title, text]) => (
-              <article key={src} className="card-lift overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-lg">
+              <article key={src}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img decoding="async" src={src} alt={title} loading="eager" className="aspect-[4/3] w-full object-cover" />
-                <div className="p-5">
-                  <span className="rounded-full bg-amberx px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-navy">{tag}</span>
-                  <h3 className="mt-3 font-display text-lg font-extrabold leading-snug text-navy">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+                <div className="pt-5">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-amberx">{tag}</p>
+                  <h3 className="mt-3 font-display text-xl font-extrabold leading-snug text-white">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-cyansoft">{text}</p>
                 </div>
               </article>
             ))}
-            <article className="flex flex-col justify-between rounded-[1.75rem] border border-white/15 bg-white/5 p-6">
+            <article className="flex flex-col justify-between border-t-4 border-tealx pt-6">
               <div>
-                <span className="rounded-full bg-tealx px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-white">Student trust</span>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-tealx">Student trust</p>
                 <h3 className="mt-4 font-display text-xl font-extrabold">5.0 ★ on Google</h3>
                 <p className="mt-2 text-sm leading-relaxed text-cyansoft">119 Google reviews — students praise supportive teachers, doubt-clearing and personal attention.</p>
               </div>
@@ -718,21 +712,18 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
               key={c}
               onClick={() => { setGalleryFilter(c); setLightbox(null); }}
               aria-pressed={galleryFilter === c}
-              className={`min-h-[42px] shrink-0 rounded-full px-5 text-sm font-bold transition ${galleryFilter === c ? "bg-navy text-white" : "bg-white ring-1 ring-border hover:ring-cyanx"}`}
+              className={`min-h-[42px] shrink-0 rounded-full px-5 text-sm font-bold transition ${galleryFilter === c ? "bg-navy text-white" : "text-navy underline decoration-border decoration-2 underline-offset-8 hover:decoration-amberx"}`}
             >
               {c}
             </button>
           ))}
         </div>
-        <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-3 lg:gap-4">
+        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-3">
           {visibleGallery.map((g, idx) => (
-              <button key={g.src} onClick={() => setLightbox(idx)} aria-label={`Open photo: ${g.label}`} className="group relative block aspect-square w-full overflow-hidden rounded-2xl text-left sm:rounded-3xl">
+              <button key={g.src} onClick={() => setLightbox(idx)} aria-label={`Open photo: ${g.label}`} className="group block w-full text-left">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img decoding="async" src={g.src} alt={g.label} loading="eager" className={`absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105 ${g.src.includes("picnic") ? "object-top" : "object-center"}`} />
-                <span className="absolute inset-x-0 bottom-0 bg-navy/85 px-2.5 py-2 text-[10px] font-bold leading-snug text-white sm:px-4 sm:py-3 sm:text-sm">
-                  <span className="line-clamp-2">{g.label}</span>
-                  <span className="mt-0.5 hidden font-semibold text-cyansoft sm:block">{g.category}</span>
-                </span>
+                <img decoding="async" src={g.src} alt={g.label} loading="eager" className="aspect-[4/3] w-full object-cover object-center" />
+                <span className="block pt-3 text-sm font-bold leading-snug text-navy">{g.label}<span className="mt-0.5 block text-xs font-semibold uppercase tracking-wider text-muted">{g.category}</span></span>
               </button>
           ))}
         </div>
@@ -756,11 +747,11 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
           </div>
           <p className="mt-3 max-w-2xl text-sm text-muted">Real reviews from our Google Business Profile (5.0 stars, 119 reviews) — supportive teachers, doubt-clearing, study materials and personal attention.</p>
         </div>
-        <div ref={reviewsRailRef} className="rail tilt-scene mx-auto mt-8 max-w-7xl px-4 pb-2 sm:px-6" aria-label="Real Google reviews, swipe sideways">
+        <div ref={reviewsRailRef} className="rail mx-auto mt-8 max-w-7xl gap-8 px-4 pb-2 sm:px-6 lg:grid lg:grid-cols-3 lg:gap-x-10 lg:gap-y-12 lg:overflow-visible" aria-label="Real Google reviews">
           {googleReviews.map((review) => {
             const initials = review.name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
             return (
-              <article key={review.name} className="tilt-card clean-card flex w-[min(84vw,340px)] flex-col p-5 sm:w-[340px]">
+              <article key={review.name} className="flex w-[min(84vw,340px)] flex-col border-t-2 border-border pt-6 sm:w-[340px] lg:w-auto">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-navy font-display text-sm font-extrabold text-white" aria-hidden="true">{initials}</span>
@@ -779,7 +770,7 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
           })}
         </div>
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <CarouselControls targetRef={reviewsRailRef} label="Google reviews" />
+          <div className="lg:hidden"><CarouselControls targetRef={reviewsRailRef} label="Google reviews" /></div>
           <a href="https://www.google.com/maps/search/?api=1&query=Student+Affairs+Education+Madhyamgram+700129" target="_blank" rel="noreferrer" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-navy px-6 font-display text-sm font-extrabold text-white"><GoogleG className="h-5 w-5" /> Read Reviews on Google</a>
         </div>
       </section>
@@ -797,18 +788,18 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
             className="min-h-[52px] w-full rounded-full bg-white px-6 font-semibold ring-1 ring-border outline-none focus:ring-2 focus:ring-cyanx"
           />
         </label>
-        <div className="mt-6 space-y-3">
+        <div className="mt-6 border-t border-border">
           {visibleFaqs.map((f, i) => (
-            <div key={f.q} className="overflow-hidden rounded-2xl bg-white ring-1 ring-border">
+            <div key={f.q} className="border-b border-border">
               <button
-                className="flex min-h-[56px] w-full items-center justify-between gap-4 px-6 py-4 text-left font-display font-extrabold text-navy"
+                className="flex min-h-[56px] w-full items-center justify-between gap-4 px-1 py-4 text-left font-display font-extrabold text-navy"
                 aria-expanded={openFaq === i}
                 onClick={() => setOpenFaq(openFaq === i ? null : i)}
               >
                 {f.q}
                 <span aria-hidden="true">{openFaq === i ? "−" : "+"}</span>
               </button>
-              {openFaq === i && <p className="px-6 pb-6 leading-relaxed text-muted">{f.a}</p>}
+              {openFaq === i && <p className="px-1 pb-6 leading-relaxed text-muted">{f.a}</p>}
             </div>
           ))}
           {visibleFaqs.length === 0 && <p className="text-center font-semibold text-muted">No matching question for “{faqQuery}”. Clear the search or enquire on WhatsApp.</p>}
@@ -862,9 +853,9 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
             </dl>
             <a href="https://www.google.com/maps/dir/?api=1&destination=Student+Affairs+Education+Madhyamgram+700129" target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-[48px] items-center rounded-full bg-cobalt px-6 font-display text-sm font-extrabold text-white transition hover:brightness-110">Get Directions on Google Maps →</a>
           </div>
-          <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-white">
+          <div className="min-w-0">
             <iframe title="Student Affairs Education location map — Madhyamgram 700129" src="https://www.google.com/maps?q=Student+Affairs+Education+Madhyamgram&z=17&output=embed" className="h-[360px] w-full border-0 sm:h-[420px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-            <div className="flex flex-wrap items-center justify-between gap-3 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
               <div><h3 className="font-display font-extrabold text-navy">Find your classroom</h3><p className="mt-0.5 text-sm text-muted">Aditi Apartment, near Basunagar, Madhyamgram, Kolkata 700129</p></div>
               <a href="https://www.google.com/maps/search/?api=1&query=Student+Affairs+Education+Madhyamgram+700129" target="_blank" rel="noreferrer" className="inline-flex min-h-[46px] items-center rounded-full bg-navy px-5 font-display text-sm font-extrabold text-white">Directions →</a>
             </div>
@@ -923,7 +914,7 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
       </footer>
 
       {/* Mobile / tablet bottom navigation — app-style, Pinterest/coaching inspired */}
-      <nav aria-label="Bottom" className="bottom-nav fixed inset-x-0 bottom-0 z-40 rounded-t-[1.75rem] border-t border-white/10 bg-navy shadow-[0_-12px_36px_rgba(15,23,42,.35)] lg:hidden">
+      <nav aria-label="Bottom" className="bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy lg:hidden">
         <div className="mx-auto grid w-full max-w-xl grid-cols-5 items-end gap-1 px-1.5 pb-2 pt-2 min-[380px]:px-2">
           {[
             ["home", "#home", "⌂", "Home"],
@@ -933,7 +924,7 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
               <span className="text-xl leading-none" aria-hidden="true">{icon}</span>{label}
             </a>
           ))}
-          <a href="/checkout" className="relative -mt-7 flex min-h-[68px] flex-col items-center justify-center gap-0.5 rounded-full bg-amberx text-[11px] font-extrabold text-navy shadow-xl shadow-amberx/30 ring-4 ring-mist">
+          <a href="/checkout" className="relative -mt-7 flex min-h-[68px] flex-col items-center justify-center gap-0.5 rounded-full bg-amberx text-[11px] font-extrabold text-navy">
             <span className="text-2xl leading-none" aria-hidden="true">✎</span>Enroll
           </a>
           <a href="#gallery" aria-current={activeSection === "gallery" ? "page" : undefined} className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-extrabold transition ${activeSection === "gallery" ? "bg-white/10 text-amberx" : "text-cyansoft"}`}>
@@ -944,20 +935,20 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
           </button>
         </div>
       </nav>
-      <a href="/checkout" className="fixed bottom-7 right-24 z-40 hidden min-h-[52px] items-center rounded-full bg-amberx px-6 font-display text-sm font-extrabold text-navy shadow-xl shadow-navy/25 transition hover:brightness-110 lg:inline-flex">
+      <a href="/checkout" className="fixed bottom-7 right-24 z-40 hidden min-h-[52px] items-center rounded-full bg-amberx px-6 font-display text-sm font-extrabold text-navy transition hover:brightness-110 lg:inline-flex">
         Enroll Now
       </a>
       <button
         onClick={() => setWhatsappOpen(true)}
         aria-label="Open WhatsApp enquiry"
-        className="fixed bottom-6 right-5 z-40 hidden h-16 w-16 place-items-center rounded-full bg-[#0D9488] text-3xl shadow-xl shadow-navy/30 transition hover:scale-105 lg:grid"
+        className="fixed bottom-6 right-5 z-40 hidden h-16 w-16 place-items-center rounded-full bg-[#0D9488] text-3xl transition hover:scale-105 lg:grid"
       >
         <span aria-hidden="true">✆</span>
       </button>
       <a
         href="#home"
         aria-label="Back to top"
-        className="fixed bottom-6 left-5 z-40 hidden h-12 w-12 place-items-center rounded-full bg-navy font-extrabold text-white shadow-lg lg:grid"
+        className="fixed bottom-6 left-5 z-40 hidden h-12 w-12 place-items-center rounded-full bg-navy font-extrabold text-white lg:grid"
       >
         ↑
       </a>
@@ -965,15 +956,13 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
       {/* COURSE DETAIL MODAL */}
       {selected && (
         <Modal onClose={() => setSelected(null)} label={selected.title}>
-          <span className="rounded-full px-3 py-1 text-xs font-extrabold text-navy" style={{ background: selected.accent, color: selected.accent === "#C9A227" ? "#0B1F4A" : "#FFFFFF" }}>
-            {selected.category} · {selected.klass}
-          </span>
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em]" style={{ color: selected.accent }}>{selected.category} · {selected.klass}</p>
           <h3 className="mt-4 font-display text-3xl font-extrabold text-navy">{selected.title}</h3>
           <p className="mt-3 leading-relaxed text-muted">{selected.description}</p>
           <h4 className="mt-6 font-display font-extrabold text-navy">Chapter-wise syllabus</h4>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {selected.syllabus.map((s, i) => (
-              <li key={s} className="rounded-xl bg-mist px-4 py-3 text-sm font-semibold ring-1 ring-border">
+              <li key={s} className="border-t border-border pt-3 text-sm font-semibold">
                 {i + 1}. {s}
               </li>
             ))}
@@ -986,7 +975,7 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
           </ul>
           <div className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
             {[`Indicative fee — ₹${selected.fee.toLocaleString("en-IN")}/month + ₹500 admission (final fee confirmed by centre)`, "Batch timing — confirmed by centre", "Demo checkout preview — PhonePe · Google Pay · UPI · Card, no real charge"].map((t) => (
-              <p key={t} className="rounded-xl bg-amberx/15 px-4 py-3 font-bold text-ink ring-1 ring-amberx/40">{t}</p>
+              <p key={t} className="border-t-2 border-amberx pt-3 font-bold text-ink">{t}</p>
             ))}
           </div>
           <a
@@ -1004,7 +993,7 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
           <button onClick={() => setLightbox(null)} aria-label="Close" className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-xl text-white">✕</button>
           <figure className="max-h-[85vh] max-w-3xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src={visibleGallery[lightbox]?.src} alt={visibleGallery[lightbox]?.label} className="mx-auto max-h-[68vh] w-auto rounded-3xl object-contain" />
+            <img decoding="async" src={visibleGallery[lightbox]?.src} alt={visibleGallery[lightbox]?.label} className="mx-auto max-h-[68vh] w-auto object-contain" />
             <figcaption className="mt-4 px-2 text-center font-bold leading-snug text-white">{visibleGallery[lightbox]?.label}<span className="mt-1 block text-xs font-semibold text-cyansoft">{visibleGallery[lightbox]?.category} · {(lightbox ?? 0) + 1} of {visibleGallery.length}</span></figcaption>
           </figure>
           <div className="absolute bottom-[calc(6.5rem+env(safe-area-inset-bottom))] flex gap-3 lg:bottom-6">
@@ -1021,7 +1010,7 @@ Class 10, Class 12 and competitive-exam achievers of Student Affairs Education �
           <p className="mt-3 text-sm leading-relaxed text-muted">
             Ask us directly about Classes 9–12 boards or NEET, JEE, CLAT, CUET, NDA & NATA batches on WhatsApp at 062902 68157. Your message is ready below.
           </p>
-          <p className="mt-4 rounded-2xl bg-mist p-5 font-semibold leading-relaxed text-ink ring-1 ring-border">{whatsappMessage}</p>
+          <p className="mt-4 border-l-4 border-tealx pl-4 font-semibold leading-relaxed text-ink">{whatsappMessage}</p>
           <div className="mt-5 grid gap-3 sm:flex">
             <a
               href={`https://wa.me/916290268157?text=${encodeURIComponent(whatsappMessage)}`}
@@ -1059,7 +1048,7 @@ function Modal({ children, onClose, label }: { children: React.ReactNode; onClos
   }, [onClose]);
   return (
     <div className="fixed inset-0 z-[70] flex items-end overflow-y-auto bg-navy/80 backdrop-blur-sm sm:items-start sm:p-4" role="dialog" aria-modal="true" aria-label={label} onClick={onClose}>
-      <div className="fade-up relative mx-auto max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-[2rem] bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:my-8 sm:max-h-none sm:rounded-3xl sm:p-9" onClick={(e) => e.stopPropagation()}>
+      <div className="fade-up relative mx-auto max-h-[92dvh] w-full max-w-2xl overflow-y-auto bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:my-8 sm:max-h-none sm:p-9" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} aria-label="Close" className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-mist font-extrabold text-navy ring-1 ring-border">
           ✕
         </button>

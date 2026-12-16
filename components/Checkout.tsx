@@ -172,7 +172,7 @@ export default function Checkout() {
   return (
     <div ref={topRef} className="min-h-screen bg-mist">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-navy shadow-lg shadow-navy/20">
+      <header className="sticky top-0 z-50 bg-navy">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/" aria-label="Student Affairs Education home" className="inline-flex shrink-0 items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -216,13 +216,13 @@ export default function Checkout() {
         </ol>
 
         {error && (
-          <p role="alert" className="mt-5 rounded-2xl bg-red-50 px-5 py-4 text-sm font-bold text-red-700 ring-1 ring-red-200">{error}</p>
+          <p role="alert" className="mt-5 border-l-[3px] border-red-600 bg-red-50/70 px-4 py-3 text-sm font-bold text-red-700">{error}</p>
         )}
 
         {step < 3 ? (
           <div className="mt-7 grid items-start gap-6 lg:grid-cols-[1.55fr_1fr]">
             {/* ---------- LEFT: step panels ---------- */}
-            <div className="aesthetic-side bg-white p-5 shadow-xl shadow-navy/5 ring-1 ring-border sm:p-8">
+            <div className="bg-white py-2 sm:py-4">
               {step === 0 && (
                 <section aria-label="Course details">
                   <h2 className="font-display text-xl font-extrabold text-navy sm:text-2xl">1. Your course</h2>
@@ -248,7 +248,7 @@ export default function Checkout() {
                   <h3 className="mt-7 font-display font-extrabold text-navy">Chapter-wise syllabus</h3>
                   <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                     {course.syllabus.map((s, i) => (
-                      <li key={s} className="rounded-xl bg-mist px-4 py-3 text-sm font-semibold text-ink ring-1 ring-border">{i + 1}. {s}</li>
+                      <li key={s} className="border-t border-border pt-3 text-sm font-semibold text-ink">{i + 1}. {s}</li>
                     ))}
                   </ul>
                   <h3 className="mt-6 font-display font-extrabold text-navy">Learning outcomes</h3>
@@ -259,7 +259,7 @@ export default function Checkout() {
                   </ul>
                   <div className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
                     {["Batch timing confirmed by centre", "Aditi Apartment, Basunagar, Madhyamgram", "Study material included"].map((t) => (
-                      <p key={t} className="rounded-xl bg-amberx/15 px-4 py-3 font-bold text-ink ring-1 ring-amberx/40">{t}</p>
+                      <p key={t} className="border-t-2 border-amberx pt-3 font-bold text-ink">{t}</p>
                     ))}
                   </div>
                 </section>
@@ -303,7 +303,7 @@ export default function Checkout() {
                       const Mark = m.mark;
                       const active = method === m.id;
                       return (
-                        <label key={m.id} className={`flex min-h-[68px] cursor-pointer items-center gap-4 rounded-2xl border-2 px-4 py-3 transition sm:px-5 ${active ? "border-navy bg-mist shadow-md shadow-navy/10" : "border-border bg-white hover:border-cobalt/60"}`}>
+                        <label key={m.id} className={`flex min-h-[68px] cursor-pointer items-center gap-4 border-b border-border px-2 py-3 transition ${active ? "bg-amberx/10 shadow-[inset_3px_0_0_#C9A227]" : "hover:bg-mist"}`}>
                           <input type="radio" name="method" value={m.id} checked={active} onChange={() => { setMethod(m.id); setError(""); }} className="h-5 w-5 shrink-0 accent-[#0B1F4A]" />
                           <span className="min-w-0 flex-1">
                             <Mark />
@@ -317,7 +317,7 @@ export default function Checkout() {
 
                   {/* Method panels */}
                   {(method === "phonepe" || method === "gpay" || method === "upi") && (
-                    <div className="mt-6 rounded-3xl bg-mist p-5 ring-1 ring-border sm:p-6">
+                    <div className="mt-6 border-t-2 border-navy pt-6">
                       <div className="grid items-center gap-6 sm:grid-cols-2">
                         <DemoQr label={methodName} />
                         <div>
@@ -336,7 +336,7 @@ export default function Checkout() {
                   )}
 
                   {method === "card" && (
-                    <div className="mt-6 rounded-3xl bg-mist p-5 ring-1 ring-border sm:p-6">
+                    <div className="mt-6 border-t-2 border-navy pt-6">
                       <div className="flex items-center justify-between gap-3">
                         <h3 className="font-display font-extrabold text-navy">Card details</h3>
                         <CardMarks />
@@ -356,7 +356,7 @@ export default function Checkout() {
                   )}
 
                   {method === "cash" && (
-                    <div className="mt-6 rounded-3xl bg-mist p-5 ring-1 ring-border sm:p-6">
+                    <div className="mt-6 border-t-2 border-navy pt-6">
                       <h3 className="font-display font-extrabold text-navy">Pay cash at the institute</h3>
                       <p className="mt-2 text-sm leading-relaxed text-muted">
                         Your seat will be reserved now. Please pay <strong className="text-ink">{inr(total)}</strong> in cash at
@@ -386,7 +386,7 @@ export default function Checkout() {
                   </button>
                 )}
                 {step === 2 && (
-                  <button type="button" disabled={processing} onClick={pay} className="min-h-[56px] flex-1 rounded-full bg-tealx px-7 font-display text-base font-extrabold text-white shadow-lg shadow-tealx/30 transition hover:brightness-110 disabled:opacity-70">
+                  <button type="button" disabled={processing} onClick={pay} className="min-h-[56px] flex-1 rounded-full bg-tealx px-7 font-display text-base font-extrabold text-white transition hover:brightness-110 disabled:opacity-70">
                     {processing
                       ? `Processing with ${methodName}…`
                       : method === "cash"
@@ -406,7 +406,7 @@ export default function Checkout() {
             {/* ---------- RIGHT: order summary ---------- */}
             <aside className="aesthetic-side bg-navy p-6 text-white lg:sticky lg:top-24" aria-label="Order summary">
               <h2 className="font-display text-lg font-extrabold">Order Summary</h2>
-              <div className="mt-4 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
+              <div className="mt-4 border-t border-white/15 pt-4">
                 <p className="text-xs font-bold uppercase tracking-wider text-amberx">{course.category} · {course.klass}</p>
                 <p className="mt-1.5 font-display font-extrabold leading-snug">{course.title}</p>
                 <p className="mt-1 text-xs font-semibold text-cyansoft">{course.level} · Madhyamgram</p>
@@ -435,7 +435,7 @@ export default function Checkout() {
         ) : (
           /* ---------- SUCCESS + ONBOARDING ---------- */
           <div className="mt-7 grid items-start gap-6 lg:grid-cols-[1.55fr_1fr]">
-            <div className="aesthetic-side bg-white p-6 text-center shadow-xl shadow-navy/5 ring-1 ring-border sm:p-10">
+            <div className="bg-white py-6 text-center sm:py-10">
               <span className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-tealx/15 text-6xl text-tealx ring-4 ring-tealx/25" aria-hidden="true">✓</span>
               <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.25em] text-tealx">
                 {method === "cash" ? "Seat Reserved Successfully" : "Payment Approved Successfully"}
@@ -460,7 +460,7 @@ export default function Checkout() {
                   ["Student", `${form.student} · ${form.klass} · ${form.board}`],
                   ["Mode", form.mode],
                 ].map(([k, v]) => (
-                  <div key={k} className="rounded-2xl bg-mist px-4 py-3 ring-1 ring-border">
+                  <div key={k} className="border-t border-border pt-3">
                     <dt className="text-[11px] font-extrabold uppercase tracking-wider text-muted">{k}</dt>
                     <dd className="mt-1 font-bold leading-snug text-ink">{v}</dd>
                   </div>
@@ -496,7 +496,7 @@ export default function Checkout() {
                   ["Visit the centre", "Aditi Apartment, near Basunagar, Madhyamgram 700129."],
                 ].map(([title, text], i) => (
                   <li key={title}>
-                    <label className={`flex cursor-pointer gap-3.5 rounded-2xl p-4 ring-1 transition ${onboardDone[i] ? "bg-tealx/20 ring-tealx/50" : "bg-white/10 ring-white/15 hover:bg-white/15"}`}>
+                    <label className={`flex cursor-pointer gap-3.5 border-b border-white/15 py-4 transition ${onboardDone[i] ? "text-white" : "hover:bg-white/5"}`}>
                       <input
                         type="checkbox"
                         checked={onboardDone[i]}

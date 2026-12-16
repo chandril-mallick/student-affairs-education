@@ -160,3 +160,11 @@ iframe{max-width:100%}
   .achiever-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
   .achiever-track{animation:none}
 }
+
+/* Flat clean redesign (16 Dec 2026): no cards anywhere — no nested
+   boxes, borders, shadows or 3D tilt. Images lead; text sits on the
+   plain section background separated by whitespace and hairlines. */
+.eyebrow{background:transparent!important;padding:0;border-radius:0}
+.clean-card,.tilt-card,.card-lift{background:transparent;border:none;border-radius:0;box-shadow:none;transform:none}
+.clean-card:hover,.tilt-card:hover,.card-lift:hover{transform:none;box-shadow:none}
+.aesthetic-side{border-radius:0}
