@@ -86,9 +86,22 @@ export const gallery = [
 // 16 Dec 2026). Each photo cropped individually from the poster circles;
 // names/marks exactly as printed. Competitive row repeats five students
 // with their entrance achievement, plus Soumi Dutta.
-export type Achiever = { name: string; marks: string; photo: string };
-const a = (name: string, marks: string, slug: string): Achiever =>
-  ({ name, marks, photo: `/images/achievers/${slug}.jpg?v=20261216-result` });
+export type Achiever = { name: string; marks: string; photo: string; tag?: string };
+const a = (name: string, marks: string, slug: string, tag?: string): Achiever =>
+  ({ name, marks, photo: `/images/achievers/${slug}.jpg?v=20261216-result`, tag });
+
+// NEET (UG) 2026 topper from the centre's congratulations poster
+// (shared 16 Dec 2026): Priyodeep Saha, All India Rank 3057,
+// 633/720, percentile 99.8425917, General category.
+export const neetTopper = {
+  name: "Priyodeep Saha",
+  exam: "NEET (UG) 2026",
+  rank: "3057",
+  marks: "633/720",
+  percentile: "99.8425917",
+  category: "General",
+  photo: "/images/achievers/priyodeep-saha-portrait.jpg?v=20261216-topper",
+};
 
 export const achieverRows: { title: string; items: Achiever[] }[] = [
   { title: "Result 2025 · Class 10", items: [
@@ -115,6 +128,7 @@ export const achieverRows: { title: string; items: Achiever[] }[] = [
     a("Jibangsa Goswami", "76%", "jibangsa-goswami"),
   ]},
   { title: "Result 2025 · Competitive", items: [
+    a("Priyodeep Saha", "AIR 3057", "priyodeep-saha", "NEET (UG) · 2026"),
     a("Sayani Halder", "JEE + CUET Rank Holder", "sayani-halder"),
     a("Soumi Dutta", "CLAT–LLB", "soumi-dutta"),
     a("Soumalya Khasnobish", "JEE Rank Holder · Biotech", "soumalya-khasnobish"),

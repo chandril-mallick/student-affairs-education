@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { achieverRows, courses, filters, faqs, gallery, googleReviews, type Course } from "@/lib/data";
+import { achieverRows, courses, filters, faqs, gallery, googleReviews, neetTopper, type Course } from "@/lib/data";
 
 
 const NAV = [
@@ -190,6 +190,50 @@ function Onboarding({ onDone }: { onDone: (destination?: string) => void }) {
   );
 }
 
+/* NEET (UG) 2026 topper highlight — Priyodeep Saha, AIR 3057.
+   Flat solid-colour card: portrait left, rank + stats right;
+   stacks on mobile. Figures exactly as on the centre's poster. */
+function TopperHighlight() {
+  return (
+    <article className="mx-auto mt-10 grid max-w-4xl overflow-hidden rounded-[1.75rem] bg-white text-left text-ink shadow-lg md:grid-cols-[300px_1fr]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        decoding="async"
+        src={neetTopper.photo}
+        alt={`${neetTopper.name}, ${neetTopper.exam} topper of Student Affairs Education`}
+        width={594}
+        height={894}
+        loading="eager"
+        className="h-80 w-full object-cover object-top md:h-full md:min-h-[380px]"
+      />
+      <div className="p-6 sm:p-8">
+        <span className="rounded-full bg-amberx px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-navy">
+          ★ Our Proud Topper · {neetTopper.exam}
+        </span>
+        <h3 className="mt-4 font-display text-2xl font-extrabold text-navy sm:text-3xl">{neetTopper.name}</h3>
+        <p className="mt-1 text-sm font-semibold text-muted">Your hard work, our pride — heartiest congratulations!</p>
+        <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.2em] text-cyanx">All India Rank</p>
+        <p className="font-display text-6xl font-extrabold leading-none text-navy sm:text-7xl">
+          {neetTopper.rank}
+          <span className="ml-3 align-middle text-base font-extrabold uppercase tracking-wide text-amberx">{neetTopper.exam}</span>
+        </p>
+        <dl className="mt-6 grid grid-cols-3 divide-x divide-border border-t border-border pt-5 text-center">
+          {[
+            ["Marks", neetTopper.marks],
+            ["Percentile", neetTopper.percentile],
+            ["Category", neetTopper.category],
+          ].map(([label, value]) => (
+            <div key={label} className="px-2">
+              <dt className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-muted">{label}</dt>
+              <dd className="mt-1 font-display text-base font-extrabold text-navy sm:text-xl">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </article>
+  );
+}
+
 /* Result 2025 achievers: one student per card — photo on top, marks,
    then name — in slow always-scrolling rows (Class 10 / Class 12 /
    Competitive). Row duplicated once for a seamless loop; the copy is
@@ -227,7 +271,7 @@ function AchieverMarquee() {
                   />
                   <p className="mt-3 font-display text-lg font-extrabold leading-tight text-navy sm:text-xl">{s.marks}</p>
                   <p className="mt-1 text-[13px] font-bold leading-snug text-ink">{s.name}</p>
-                  <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-cyanx">{row.title.replace("Result 2025 · ", "")} · 2025</p>
+                  <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-cyanx">{s.tag ?? `${row.title.replace("Result 2025 · ", "")} · 2025`}</p>
                 </article>
               ))}
             </div>
@@ -621,6 +665,7 @@ export default function Site() {
           <p className="mx-auto mt-4 max-w-2xl text-center text-cyansoft">
 Class 10, Class 12 and competitive-exam achievers of Student Affairs Education — confidence built chapter by chapter, through clarity, assessments and consistent practice.
           </p>
+          <TopperHighlight />
           <AchieverMarquee />
           <div className="mt-10 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
             <article className="card-lift overflow-hidden rounded-[1.75rem] bg-white text-ink shadow-lg">
